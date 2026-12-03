@@ -1,0 +1,21 @@
+<section class="panel acceso">
+  <h2>Pedidos360</h2>
+  <p class="subtitulo">Gestión de pedidos y catálogo</p>
+
+  <ng-container *ngIf="!user">
+    <p>Inicia sesión con tu cuenta de Microsoft para continuar.</p>
+    <button type="button" (click)="login()">Iniciar sesión con Microsoft</button>
+  </ng-container>
+
+  <ng-container *ngIf="user">
+    <p>
+      Sesión iniciada como <strong>{{ user.name }}</strong>.
+    </p>
+    <a class="btn" routerLink="/dashboard">Ir al dashboard</a>
+  </ng-container>
+
+  <p class="ayuda">
+    Las secciones Dashboard, Pedidos y Catálogo requieren sesión activa. Lo que puedes
+    hacer en cada una depende del rol asignado en Microsoft Entra ID.
+  </p>
+</section>

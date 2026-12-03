@@ -1,0 +1,76 @@
+<section class="panel">
+  <h2>Catálogo</h2>
+  <p class="subtitulo">
+    {{
+      esAdmin
+        ? "Puedes crear productos y mantener precio y stock."
+        : "Consulta de productos, precios y stock disponible."
+    }}
+  </p>
+
+  <p *ngIf="mensaje" class="aviso ok" role="status">{{ mensaje }}</p>
+  <p *ngIf="error" class="aviso err" role="alert">{{ error }}</p>
+
+  <div class="columnas">
+    <div>
+      <p *ngIf="cargando" class="vacio">Cargando productos…</p>
+
+      <p *ngIf="!cargando && productos.length === 0" class="vacio">
+        El catálogo está vacío.
+      </p>
+
+      <div class="tabla-scroll" *ngIf="!cargando && productos.length > 0">
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th class="numero">Precio</th>
+              <th class="numero">Stock</th>
+              <th *ngIf="esAdmin"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let producto of productos">
+              <td>{{ producto.nombre }}</td>
+              <td class="numero">
+                {{ producto.precio | currency: "CLP" : "symbol-narrow" : "1.0-0" }}
+              </td>
+              <td class="numero">
+                <span class="stock" [class.agotado]="producto.stock === 0">
+                  {{ producto.stock }}
+                </span>
+              </td>
+              <td *ngIf="esAdmin">
+                <button type="button" class="enlace" (click)="editar(producto)">
+                  Editar
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <aside *ngIf="esAdmin" class="formulario">
+      <h3>{{ form.id ? "Editar producto" : "Nuevo producto" }}</h3>
+
+      <label for="nombre">Nombre</label>
+      <input id="nombre" type="text" [(ngModel)]="form.nombre" />
+
+      <label for="precio">Precio</label>
+      <input id="precio" type="number" min="1" [(ngModel)]="form.precio" />
+
+      <label for="stock">Stock</label>
+      <input id="stock" type="number" min="0" [(ngModel)]="form.stock" />
+
+      <div class="botones">
+        <button type="button" (click)="guardar()" [disabled]="guardando">
+          {{ guardando ? "Guardando…" : form.id ? "Guardar cambios" : "Crear producto" }}
+        </button>
+        <button type="button" class="secundario" (click)="nuevo()">
+          {{ form.id ? "Cancelar" : "Limpiar" }}
+        </button>
+      </div>
+    </aside>
+  </div>
+</section>

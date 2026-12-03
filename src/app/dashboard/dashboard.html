@@ -1,0 +1,72 @@
+<section class="panel">
+  <h2>Dashboard</h2>
+  <p class="subtitulo">
+    Sesión activa con rol <strong>{{ rol }}</strong>.
+    <span *ngIf="rol === 'Sin rol'" class="advertencia">
+      Sin un App Role asignado en Entra ID, la API responderá 403.
+    </span>
+  </p>
+
+  <div class="tarjetas">
+    <div class="tarjeta">
+      <strong>{{ pedidosCount }}</strong>
+      <span>{{
+        rol === "Cliente" ? "Tus pedidos" : "Pedidos en el sistema"
+      }}</span>
+    </div>
+    <div class="tarjeta">
+      <strong>{{ productosCount }}</strong>
+      <span>Productos en catálogo</span>
+    </div>
+  </div>
+
+  <div class="acciones">
+    <a class="btn" routerLink="/orders">Gestionar pedidos</a>
+    <a class="btn secundario-enlace" routerLink="/catalog">Ver catálogo</a>
+  </div>
+</section>
+
+<section class="panel">
+  <h3>Access Token</h3>
+  <p class="subtitulo">
+    Evidencia de la autenticación: audiencia, scope, roles y vigencia del token que
+    Angular envía a las APIs.
+  </p>
+
+  <button type="button" (click)="verToken()">Mostrar claims del token</button>
+
+  <div *ngIf="mostrarApi" class="claims">
+    <p *ngIf="accessTokenPreview" class="token">
+      <span>Token</span>
+      <code>{{ accessTokenPreview }}</code>
+    </p>
+
+    <dl *ngIf="accessTokenClaims">
+      <div>
+        <dt>aud</dt>
+        <dd>{{ accessTokenClaims.aud }}</dd>
+      </div>
+      <div>
+        <dt>scp</dt>
+        <dd>{{ accessTokenClaims.scp }}</dd>
+      </div>
+      <div>
+        <dt>roles</dt>
+        <dd>{{ accessTokenClaims.roles?.join(", ") || "sin roles" }}</dd>
+      </div>
+      <div>
+        <dt>iss</dt>
+        <dd>{{ accessTokenClaims.iss }}</dd>
+      </div>
+      <div>
+        <dt>exp</dt>
+        <dd>{{ accessTokenClaims.exp * 1000 | date: "medium" }}</dd>
+      </div>
+    </dl>
+
+    <details *ngIf="accessTokenClaims">
+      <summary>Ver todos los claims</summary>
+      <pre>{{ accessTokenClaims | json }}</pre>
+    </details>
+  </div>
+</section>

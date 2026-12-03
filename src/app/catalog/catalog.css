@@ -1,0 +1,43 @@
+.columnas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 880px) {
+  .columnas:has(.formulario) {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+.formulario {
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: #f8fafc;
+  padding: 20px;
+  animation: aparecer 0.2s ease-out;
+}
+
+.formulario h3 {
+  margin-bottom: 12px;
+}
+
+.formulario label {
+  margin-top: 12px;
+}
+
+.formulario .botones {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.stock {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.stock.agotado {
+  color: var(--peligro);
+}
